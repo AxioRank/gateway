@@ -1,0 +1,61 @@
+{
+  // AxioRank Gateway config. Every string supports ${ENV_VAR} expansion.
+  // Docs: https://axiorank.com/docs/gateway-oss
+  "port": 8787,
+  "host": "127.0.0.1",
+
+  // Where a model that does not name a route is sent.
+  "defaultUpstream": "openai",
+
+  // Provider credentials. Keys are provider or preset names; a target looks up
+  // its key by its upstream kind (openai/azure/openrouter) or preset (groq, ...).
+  "credentials": {
+    "openai": "${OPENAI_API_KEY}",
+    "openrouter": "${OPENROUTER_API_KEY}",
+    "groq": "${GROQ_API_KEY}"
+  },
+
+  // Routes. `alias` is the value a caller sends as `model`. Strategy is
+  // failover (declared order), cost (cheapest by catalog), or round_robin
+  // (weighted load balancing; weights are also how you run a canary).
+  "routes": [
+    {
+      "alias": "axio/auto",
+      "strategy": "failover",
+      "retryCount": 1,
+      "timeoutMs": 60000,
+      "cacheTtlSeconds": 300,
+      "targets": [
+        { "upstream": "openai", "model": "gpt-4o-mini" },
+        { "upstream": "groq", "model": "llama-3.3-70b-versatile" },
+        { "upstream": "ollama", "model": "qwen2.5" }
+      ]
+    },
+    {
+      "alias": "axio/canary",
+      "strategy": "round_robin",
+      "targets": [
+        { "upstream": "openai", "model": "gpt-4o-mini", "weight": 95 },
+        { "upstream": "openai", "model": "gpt-4o", "weight": 5 }
+      ]
+    }
+  ],
+
+  // Guardrails run locally on every call. block | redact | observe | off.
+  "guardrails": {
+    "prompt": "block",
+    "completion": "redact",
+    "holdAction": "block",
+    "denyRisk": 75,
+    "holdRisk": 50
+  },
+
+  // Exact-match response cache (in-memory). Off unless a route sets a TTL.
+  "cache": { "enabled": true, "ttlSeconds": 300, "maxEntries": 512 },
+
+  // Signed receipts. `header` attaches the full receipt on non-streamed responses.
+  "receipts": { "enabled": true, "dir": "~/.axiorank/gateway", "header": "full" },
+
+  // AxioRank Cloud (optional). Set AXIORANK_KEY to enable route sync + telemetry.
+  "cloud": { "baseUrl": "https://app.axiorank.com", "fail": "open", "telemetry": false }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "@axiorank/gateway",
+  "version": "0.1.0",
+  "description": "The security gateway for AI agents. One local, OpenAI-compatible endpoint for every model provider, with guardrails on by default and a signed, offline-verifiable receipt on every response.",
+  "license": "MIT",
+  "homepage": "https://axiorank.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AxioRank/gateway.git"
+  },
+  "bugs": "https://github.com/AxioRank/gateway/issues",
+  "author": "AxioRank",
+  "type": "module",
+  "bin": {
+    "axiorank-gateway": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "axiorank.gateway.example.jsonc"
+  ],
+  "keywords": [
+    "ai-gateway",
+    "llm-gateway",
+    "openai-compatible",
+    "llm-router",
+    "llm-security",
+    "guardrails",
+    "prompt-injection",
+    "ai-agents",
+    "ai",
+    "llm",
+    "proxy",
+    "axiorank"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axiorank/audit-verify": "^0.6.0",
+    "@axiorank/detectors": "^0.1.0",
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vitest": "^4.1.8"
+  }
+}
