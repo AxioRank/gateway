@@ -45,5 +45,7 @@ export function init(): void {
   normalizeConfig({});
   const key = loadOrCreateKey(config.receipts.dir);
   console.log(`Signing key ready (${key.keyId}) under ${config.receipts.dir}`);
-  console.log(`\nNext:\n  export OPENAI_API_KEY=sk-...\n  npx @axiorank/gateway\n`);
+  console.log(
+    `\nNext:\n  export OPENAI_API_KEY=sk-...\n  npx @axiorank/gateway\n\nDocs:   https://axiorank.com/docs/gateway-oss\nSource: https://github.com/AxioRank/gateway\n`,
+  );
 }

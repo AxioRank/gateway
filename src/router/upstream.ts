@@ -28,8 +28,14 @@ export const DEFAULT_AZURE_API_VERSION = "2024-10-21";
 /**
  * Named provider presets. Every one is an OpenAI-compatible endpoint, so it rides
  * the `custom` path. "Any provider" is honest because ANY OpenAI-compatible base
- * URL works via `custom`; these are just the ones worth a nickname. Local presets
- * (ollama, vllm, lmstudio) need no API key.
+ * URL works via `custom`; these are just the ones worth a nickname. The local
+ * presets at the bottom point at localhost servers and need no API key.
+ *
+ * Every URL here is verified against the provider's official docs AND smoke
+ * tested (a keyless POST to {base}/chat/completions must come back as an auth
+ * error, not a 404). Where a provider has international and China-domestic
+ * domains, the preset is the international one; the domestic variant still
+ * works via `custom`.
  */
 export const PRESETS: Record<string, string> = {
   anthropic: "https://api.anthropic.com/v1",
@@ -41,9 +47,49 @@ export const PRESETS: Record<string, string> = {
   deepseek: "https://api.deepseek.com/v1",
   xai: "https://api.x.ai/v1",
   perplexity: "https://api.perplexity.ai",
+  cerebras: "https://api.cerebras.ai/v1",
+  sambanova: "https://api.sambanova.ai/v1",
+  // DeepInfra's OpenAI-compatible surface lives under /v1/openai, not /v1.
+  deepinfra: "https://api.deepinfra.com/v1/openai",
+  // Novita's documented base is /openai (the older /v3/openai remains an alias).
+  novita: "https://api.novita.ai/openai",
+  hyperbolic: "https://api.hyperbolic.xyz/v1",
+  // Nebius AI Studio rebranded to Nebius Token Factory; api.studio.nebius.com
+  // still answers but current docs only reference the tokenfactory domain.
+  nebius: "https://api.tokenfactory.nebius.com/v1",
+  // Kimi. China-domestic variant: https://api.moonshot.cn/v1 via `custom`.
+  moonshot: "https://api.moonshot.ai/v1",
+  // Z.ai (GLM). Domestic variant: https://open.bigmodel.cn/api/paas/v4.
+  zhipu: "https://api.z.ai/api/paas/v4",
+  // Alibaba DashScope international. Domestic: dashscope.aliyuncs.com.
+  qwen: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+  // NVIDIA NIM cloud endpoint (build.nvidia.com keys). Model ids like
+  // meta/llama-3.3-70b-instruct route by body, so unknown models 404.
+  nvidia: "https://integrate.api.nvidia.com/v1",
+  // Hugging Face Inference Providers router; model ids can pin a provider
+  // (openai/gpt-oss-120b:groq) or a policy suffix (:fastest, :cheapest).
+  huggingface: "https://router.huggingface.co/v1",
+  // GitHub Models; authenticates with a fine-grained PAT (models:read).
+  github: "https://models.github.ai/inference",
+  // Cohere's OpenAI-compatible surface lives under /compatibility/v1.
+  cohere: "https://api.cohere.ai/compatibility/v1",
+  // Baseten Model APIs (shared slug endpoint). Dedicated deployments use
+  // per-account URLs; point `custom` at those.
+  baseten: "https://inference.baseten.co/v1",
+  featherless: "https://api.featherless.ai/v1",
+  // International domain; China-domestic is api.siliconflow.cn.
+  siliconflow: "https://api.siliconflow.com/v1",
+  scaleway: "https://api.scaleway.ai/v1",
+  // International domain; China-domestic is api.minimaxi.com.
+  minimax: "https://api.minimax.io/v1",
+  // Local servers: no API key required.
   ollama: "http://localhost:11434/v1",
   vllm: "http://localhost:8000/v1",
   lmstudio: "http://localhost:1234/v1",
+  llamacpp: "http://localhost:8080/v1",
+  sglang: "http://localhost:30000/v1",
+  koboldcpp: "http://localhost:5001/v1",
+  jan: "http://localhost:1337/v1",
 };
 
 /** True when a preset base URL points at localhost (no API key required). */

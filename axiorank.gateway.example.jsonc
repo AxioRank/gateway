@@ -8,11 +8,18 @@
   "defaultUpstream": "openai",
 
   // Provider credentials. Keys are provider or preset names; a target looks up
-  // its key by its upstream kind (openai/azure/openrouter) or preset (groq, ...).
+  // its key by its upstream kind (openai/azure/openrouter) or preset name.
+  // Presets: anthropic, gemini, groq, together, fireworks, mistral, deepseek,
+  // xai, perplexity, cerebras, sambanova, deepinfra, novita, hyperbolic,
+  // nebius, moonshot, zhipu, qwen, nvidia, huggingface, github, cohere,
+  // baseten, featherless, siliconflow, scaleway, minimax, plus the local
+  // no-key servers: ollama, vllm, lmstudio, llamacpp, sglang, koboldcpp, jan.
   "credentials": {
     "openai": "${OPENAI_API_KEY}",
     "openrouter": "${OPENROUTER_API_KEY}",
     "groq": "${GROQ_API_KEY}"
+    // "cerebras": "${CEREBRAS_API_KEY}",
+    // "nvidia": "${NVIDIA_API_KEY}"
   },
 
   // Routes. `alias` is the value a caller sends as `model`. Strategy is

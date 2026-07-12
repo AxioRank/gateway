@@ -1,0 +1,47 @@
+name: Provider preset request
+description: Ask for a new named preset. A preset is one line of code, so this is a great first contribution.
+labels: ["provider-preset", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Any OpenAI-compatible provider already works via `custom` with its base URL. A preset just gives it a nickname. Presets live in [src/router/upstream.ts](https://github.com/AxioRank/gateway/blob/main/src/router/upstream.ts); feel free to open the pull request yourself.
+  - type: input
+    id: name
+    attributes:
+      label: Provider name
+      placeholder: examplecloud
+    validations:
+      required: true
+  - type: input
+    id: base-url
+    attributes:
+      label: OpenAI-compatible base URL
+      description: The URL such that POST {baseUrl}/chat/completions is the chat endpoint.
+      placeholder: https://api.example.com/v1
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Official docs link
+      description: The provider's own page documenting the OpenAI-compatible API.
+    validations:
+      required: true
+  - type: dropdown
+    id: auth
+    attributes:
+      label: Authentication
+      options:
+        - Bearer API key (standard)
+        - No key (local server)
+        - Something else (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything unusual?
+      description: Nonstandard paths, regional domains, deprecation notices.
+    validations:
+      required: false

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or idea
+    url: https://github.com/AxioRank/gateway/discussions
+    about: Ask anything, show what you built, or float an idea in Discussions.
+  - name: Security report
+    url: https://github.com/AxioRank/gateway/blob/main/SECURITY.md
+    about: Please report vulnerabilities privately. Do not open a public issue.

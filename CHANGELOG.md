@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- 22 new provider presets, bringing the total to 34. Hosted: cerebras, sambanova, deepinfra, novita, hyperbolic, nebius, moonshot (Kimi), zhipu (GLM via Z.ai), qwen (Alibaba DashScope), nvidia (NIM), huggingface (Inference Providers router), github (GitHub Models), cohere, baseten, featherless, siliconflow, scaleway, and minimax. Local, no API key: llamacpp, sglang, koboldcpp, and jan. Every base URL is verified against the provider's official docs and smoke tested.
+- Cost-routing price snapshot refreshed from the AxioRank model catalog.
+- `init` now prints the docs and source links in its next steps, and the offline `demo` closing panel carries the repository URL.
+
 ## 0.1.0
 
 First release. An npx-runnable, OpenAI-compatible AI gateway with:

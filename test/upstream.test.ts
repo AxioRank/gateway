@@ -36,6 +36,29 @@ describe("presets", () => {
   it("all preset base URLs are http(s)", () => {
     for (const url of Object.values(PRESETS)) expect(/^https?:\/\//.test(url)).toBe(true);
   });
+  it("hosted presets are https; local presets are localhost http", () => {
+    const locals = ["ollama", "vllm", "lmstudio", "llamacpp", "sglang", "koboldcpp", "jan"];
+    for (const [name, url] of Object.entries(PRESETS)) {
+      if (locals.includes(name)) {
+        expect(isLocalBaseUrl(url), name).toBe(true);
+      } else {
+        expect(url, name).toMatch(/^https:\/\//);
+        expect(isLocalBaseUrl(url), name).toBe(false);
+      }
+    }
+  });
+  it("keeps the nonstandard provider paths verified against provider docs", () => {
+    // These deviate from the plain /v1 convention on purpose; a "fix" breaks them.
+    expect(PRESETS.deepinfra).toBe("https://api.deepinfra.com/v1/openai");
+    expect(PRESETS.novita).toBe("https://api.novita.ai/openai");
+    expect(PRESETS.zhipu).toBe("https://api.z.ai/api/paas/v4");
+    expect(PRESETS.qwen).toBe("https://dashscope-intl.aliyuncs.com/compatible-mode/v1");
+    expect(PRESETS.github).toBe("https://models.github.ai/inference");
+    expect(PRESETS.cohere).toBe("https://api.cohere.ai/compatibility/v1");
+  });
+  it("no preset URL has a trailing slash (path join appends one)", () => {
+    for (const [name, url] of Object.entries(PRESETS)) expect(url.endsWith("/"), name).toBe(false);
+  });
   it("detects local endpoints", () => {
     expect(isLocalBaseUrl("http://localhost:11434/v1")).toBe(true);
     expect(isLocalBaseUrl("http://127.0.0.1:8000/v1")).toBe(true);

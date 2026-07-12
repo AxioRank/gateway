@@ -150,6 +150,7 @@ export async function demo(): Promise<void> {
   line(`  ${DIM}${"-".repeat(56)}${RESET}`);
   line(`  Every response above carries a signed receipt you can verify`);
   line(`  offline. Run ${BOLD}npx @axiorank/gateway${RESET} to govern your real traffic.`);
+  line(`  ${DIM}Open source, MIT:${RESET} ${CYAN}https://github.com/AxioRank/gateway${RESET}`);
   line();
 
   await running.close();
