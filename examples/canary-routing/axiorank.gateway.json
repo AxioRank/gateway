@@ -1,0 +1,13 @@
+{
+  "routes": [
+    {
+      "alias": "prod/chat",
+      "strategy": "round_robin",
+      "retryCount": 1,
+      "targets": [
+        { "upstream": "openai", "model": "gpt-4o-mini", "weight": 95 },
+        { "upstream": "openai", "model": "gpt-4.1-mini", "weight": 5 }
+      ]
+    }
+  ]
+}

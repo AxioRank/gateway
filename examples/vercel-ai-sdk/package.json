@@ -1,0 +1,13 @@
+{
+  "name": "axiorank-gateway-example-vercel-ai-sdk",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node main.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^4.0.0",
+    "ai": "^7.0.0"
+  }
+}

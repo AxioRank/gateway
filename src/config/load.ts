@@ -119,6 +119,10 @@ export function loadConfig(explicit?: string): { config: GatewayConfig; path: st
   // rewriting it. AXIORANK_KEY presence is read directly by the cloud client.
   const envPort = process.env.PORT ?? process.env.AXIORANK_GATEWAY_PORT;
   if (envPort && Number.isFinite(Number(envPort))) config.port = Number(envPort);
+  // Containers and PaaS runtimes must bind 0.0.0.0; the CLI default stays
+  // loopback so a laptop install is never exposed by accident.
+  const envHost = process.env.HOST ?? process.env.AXIORANK_GATEWAY_HOST;
+  if (envHost) config.host = envHost;
   if (process.env.AXIORANK_BASE_URL) config.cloud.baseUrl = process.env.AXIORANK_BASE_URL;
   if (process.env.AXIORANK_FAIL === "open" || process.env.AXIORANK_FAIL === "closed") {
     config.cloud.fail = process.env.AXIORANK_FAIL;

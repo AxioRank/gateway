@@ -131,6 +131,10 @@ Redact mode masks what it can (secrets, PII) and blocks what it cannot (injectio
 
 `axiorank-gateway init` writes a starter `axiorank.gateway.json`. See [axiorank.gateway.example.jsonc](./axiorank.gateway.example.jsonc) for the full, commented reference. Every string supports `${ENV_VAR}` expansion, and env vars (`PORT`, `AXIORANK_KEY`, `AXIORANK_BASE_URL`, `AXIORANK_FAIL`) override the file.
 
+## Examples
+
+Runnable recipes live in [examples/](./examples): the OpenAI SDK swap in [Python](./examples/python-openai) and [Node](./examples/node-openai), a [fully local Ollama stack](./examples/local-ollama) with docker compose, [Vercel AI SDK](./examples/vercel-ai-sdk), [LangChain](./examples/langchain), [LiteLLM](./examples/litellm), [CrewAI and AG2 agents](./examples/agent-frameworks), [receipts verified in CI](./examples/receipts-in-ci), a [model canary via weighted routing](./examples/canary-routing), and [coding agents](./examples/coding-agents).
+
 ## How this compares
 
 Every gateway below is good at what it optimizes for. This one optimizes for proof.
@@ -165,6 +169,12 @@ This gateway is complete and useful on its own. Set `AXIORANK_KEY` to light up t
 docker run -p 8787:8787 -v axiorank-gateway:/data \
   -e OPENAI_API_KEY=sk-... ghcr.io/axiorank/gateway
 ```
+
+Or from a clone: `docker compose up` (builds from source if the image is not local).
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/AxioRank/gateway)
+
+Also in-repo: [fly.toml](./fly.toml) for Fly.io (`fly launch --copy-config`) and [railway.json](./railway.json) for Railway. The container binds `0.0.0.0` and honors `PORT`, so most platforms work with zero extra config. Cloudflare Workers is not supported yet (the receipt keystore and chain live on disk); the roadmap issue tracks an edge port.
 
 Runs anywhere Node 20+ runs. Zero runtime dependencies: the detection engine and the receipt canonicalization are AxioRank's own code, bundled in, so the whole install is a single package you can audit in an afternoon.
 

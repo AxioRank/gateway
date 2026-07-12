@@ -1,0 +1,71 @@
+# Prove what your AI job did, in CI.
+#
+# Copy this file to .github/workflows/ai-job-with-receipts.yml in your repo.
+# It runs an AI step through the AxioRank Gateway, so every model call leaves
+# a signed, hash-chained receipt. The job then verifies the chain and uploads
+# the receipts (plus the public key) as a build artifact that anyone can
+# re-verify offline later.
+#
+# Required repository secret: OPENAI_API_KEY
+# (Settings > Secrets and variables > Actions > New repository secret)
+
+name: ai-job-with-receipts
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ai-job:
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Start the AxioRank Gateway in the background
+        run: |
+          nohup npx --yes @axiorank/gateway > gateway.log 2>&1 &
+          # Wait until it answers. The first npx run downloads the package,
+          # so allow up to 60 seconds.
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:8787/healthz > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -sf http://localhost:8787/healthz
+
+      - name: Run the AI step through the gateway
+        # Placeholder AI step. Replace it with your real job: any OpenAI
+        # client works, just point its base URL at http://localhost:8787/v1.
+        # The provider key rides in the Authorization header and is forwarded,
+        # never stored.
+        run: |
+          curl -sf http://localhost:8787/v1/chat/completions \
+            -D headers.txt -o response.json \
+            -H "Authorization: Bearer $OPENAI_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{"model":"gpt-4o-mini","messages":[{"role":"user","content":"Summarize this CI run in one sentence."}]}'
+          # Show the governance headers in the job log (receipt truncated).
+          grep -i '^x-axiorank-' headers.txt | cut -c1-100
+
+      - name: Export the gateway public key
+        # Auditors verify signatures against this JWKS, no gateway needed.
+        run: curl -sf http://localhost:8787/.well-known/axiorank/jwks.json > jwks.json
+
+      - name: Verify the receipt chain
+        # Fails the build if any receipt was altered, re-ordered, or removed.
+        run: npx --yes @axiorank/gateway verify "$HOME/.axiorank/gateway/receipts.jsonl" --jwks jwks.json
+
+      - name: Stage the evidence
+        run: |
+          mkdir -p ai-receipts
+          cp "$HOME/.axiorank/gateway/receipts.jsonl" ai-receipts/
+          cp jwks.json ai-receipts/
+
+      - name: Upload receipts as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: axiorank-receipts-${{ github.run_id }}
+          path: ai-receipts/
+          if-no-files-found: error

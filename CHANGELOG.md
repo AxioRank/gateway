@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Containers: `HOST` / `AXIORANK_GATEWAY_HOST` env vars now override the bind host (the CLI default stays loopback). The Docker image sets `HOST=0.0.0.0` so a published port is actually reachable.
+- The Dockerfile builds from source in a builder stage, so `docker build` works straight from a clone, and a tagged release publishes `ghcr.io/axiorank/gateway` (multi-arch) from CI.
+- Runnable examples under `examples/` and one-command deploys (docker compose, Render, Fly.io).
+
 ## 0.2.0
 
 - 22 new provider presets, bringing the total to 34. Hosted: cerebras, sambanova, deepinfra, novita, hyperbolic, nebius, moonshot (Kimi), zhipu (GLM via Z.ai), qwen (Alibaba DashScope), nvidia (NIM), huggingface (Inference Providers router), github (GitHub Models), cohere, baseten, featherless, siliconflow, scaleway, and minimax. Local, no API key: llamacpp, sglang, koboldcpp, and jan. Every base URL is verified against the provider's official docs and smoke tested.

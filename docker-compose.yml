@@ -1,0 +1,19 @@
+# One-command gateway: `OPENAI_API_KEY=sk-... docker compose up`
+# Uses the published image when available and builds from source otherwise.
+# Drop an axiorank.gateway.json next to this file and uncomment the config
+# mount to add routes, presets, and guardrail settings.
+services:
+  gateway:
+    image: ghcr.io/axiorank/gateway:latest
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - axiorank-gateway:/data
+      # - ./axiorank.gateway.json:/app/axiorank.gateway.json:ro
+
+volumes:
+  # The signing key and hash-chained receipt log persist here.
+  axiorank-gateway:

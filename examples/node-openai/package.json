@@ -1,0 +1,8 @@
+{
+  "name": "axiorank-gateway-example-node-openai",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "openai": "^6.0.0"
+  }
+}

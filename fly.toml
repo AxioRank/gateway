@@ -1,0 +1,19 @@
+# Fly.io: `fly launch --copy-config` then `fly secrets set OPENAI_API_KEY=sk-...`
+# Builds from the Dockerfile; the volume keeps the signing key and receipt
+# chain stable across restarts (`fly volumes create axiorank_data --size 1`).
+app = "axiorank-gateway"
+primary_region = "iad"
+
+[env]
+  HOST = "0.0.0.0"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[mounts]]
+  source = "axiorank_data"
+  destination = "/data"

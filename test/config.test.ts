@@ -1,5 +1,8 @@
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { expandEnvVars, parseConfig, stripJsonComments } from "../src/config/load";
+import { expandEnvVars, loadConfig, parseConfig, stripJsonComments } from "../src/config/load";
 import { collapsePreset, normalizeConfig } from "../src/config/schema";
 
 describe("stripJsonComments", () => {
@@ -67,5 +70,23 @@ describe("parseConfig round trip", () => {
     expect(cfg.port).toBe(9000);
     expect(cfg.credentials.openai).toBe("sk-test");
     delete process.env.OAI;
+  });
+});
+
+describe("env overrides", () => {
+  afterEach(() => {
+    delete process.env.HOST;
+    delete process.env.AXIORANK_GATEWAY_HOST;
+  });
+  it("HOST and AXIORANK_GATEWAY_HOST override the configured host (containers)", () => {
+    const dir = mkdtempSync(join(tmpdir(), "axr-cfg-"));
+    const p = join(dir, "axiorank.gateway.json");
+    writeFileSync(p, JSON.stringify({ host: "127.0.0.1", routes: [] }));
+    expect(loadConfig(p).config.host).toBe("127.0.0.1");
+    process.env.AXIORANK_GATEWAY_HOST = "0.0.0.0";
+    expect(loadConfig(p).config.host).toBe("0.0.0.0");
+    delete process.env.AXIORANK_GATEWAY_HOST;
+    process.env.HOST = "::";
+    expect(loadConfig(p).config.host).toBe("::");
   });
 });

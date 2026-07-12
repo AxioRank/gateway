@@ -1,0 +1,16 @@
+# Render Blueprint: https://render.com/deploy?repo=https://github.com/AxioRank/gateway
+# Render injects PORT and the gateway honors it; the Dockerfile binds 0.0.0.0.
+services:
+  - type: web
+    name: axiorank-gateway
+    runtime: docker
+    repo: https://github.com/AxioRank/gateway
+    plan: starter
+    healthCheckPath: /.well-known/axiorank/jwks.json
+    disk:
+      name: axiorank-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false

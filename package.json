@@ -1,6 +1,6 @@
 {
   "name": "@axiorank/gateway",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "The security gateway for AI agents. One local, OpenAI-compatible endpoint for every model provider, with guardrails on by default and a signed, offline-verifiable receipt on every response.",
   "license": "MIT",
   "homepage": "https://axiorank.com",

@@ -1,0 +1,29 @@
+# Fully local stack: AxioRank Gateway + Ollama on one private compose network.
+# Only the gateway is published to the host. Ollama is reachable solely from
+# inside the network as http://ollama:11434, so prompts never leave the machine.
+services:
+  gateway:
+    image: ghcr.io/axiorank/gateway:latest
+    # The image entrypoint is the gateway CLI, so this is just the -c flag.
+    command: ["--config", "/config/axiorank.gateway.json"]
+    ports:
+      - "8787:8787"
+    volumes:
+      # Routes + guardrails. The config sets host 0.0.0.0 because the gateway
+      # defaults to 127.0.0.1, which is unreachable through a published port.
+      - ./axiorank.gateway.json:/config/axiorank.gateway.json:ro
+      # Signing key + hash-chained receipts.jsonl persist here. The image sets
+      # AXIORANK_GATEWAY_HOME=/data, so the key stays stable across restarts.
+      - gateway-data:/data
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      # Pulled model weights persist across restarts.
+      - ollama-models:/root/.ollama
+
+volumes:
+  gateway-data:
+  ollama-models:

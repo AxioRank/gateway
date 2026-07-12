@@ -1,0 +1,25 @@
+{
+  "host": "0.0.0.0",
+  "port": 8787,
+  "routes": [
+    {
+      "alias": "local/llama",
+      "strategy": "failover",
+      "targets": [
+        {
+          "upstream": "custom",
+          "baseUrl": "http://ollama:11434/v1",
+          "model": "llama3.2"
+        }
+      ]
+    }
+  ],
+  "guardrails": {
+    "prompt": "block",
+    "completion": "redact"
+  },
+  "receipts": {
+    "enabled": true,
+    "header": "full"
+  }
+}
