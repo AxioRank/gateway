@@ -82,6 +82,7 @@ export const PRESETS: Record<string, string> = {
   scaleway: "https://api.scaleway.ai/v1",
   // International domain; China-domestic is api.minimaxi.com.
   minimax: "https://api.minimax.io/v1",
+  therouter: "https://api.therouter.ai/v1",
   // Local servers: no API key required.
   ollama: "http://localhost:11434/v1",
   vllm: "http://localhost:8000/v1",
