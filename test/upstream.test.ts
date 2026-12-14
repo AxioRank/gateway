@@ -33,6 +33,13 @@ describe("buildUpstreamTarget", () => {
 });
 
 describe("presets", () => {
+  it("routes the TheRouter preset to Chat Completions with a Bearer key", () => {
+    expect(buildUpstreamTarget({ kind: "custom", baseUrl: PRESETS.therouter }, "chat/completions", "test-key")).toEqual({
+      url: "https://api.therouter.ai/v1/chat/completions",
+      headers: { "content-type": "application/json", authorization: "Bearer test-key" },
+    });
+  });
+
   it("all preset base URLs are http(s)", () => {
     for (const url of Object.values(PRESETS)) expect(/^https?:\/\//.test(url)).toBe(true);
   });
